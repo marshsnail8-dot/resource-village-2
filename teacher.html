@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>도토리 마을 이야기 2 · 교사 현황판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#5d4630;background:#f6eedb}
+.hidden{display:none!important}
+#tdash{position:fixed;inset:0;overflow:auto;background:#f6eedb;background-image:radial-gradient(#efe3c4 1.5px,transparent 1.5px);background-size:22px 22px;z-index:90;padding:20px 22px 40px;color:#5d4630}
+#tdash .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#tdash h1{font-weight:normal;font-size:30px;margin:0}
+#tdash .conn{font-size:15px;border-radius:999px;padding:4px 12px;color:#fff}
+#tdash .ctl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tdash .ctl input{font-family:inherit;font-size:18px;border:3px solid #e6d6a8;border-radius:14px;padding:6px 10px;width:130px;color:#6b5434;user-select:text;-webkit-user-select:text}
+#tdash .sbtn{font-family:inherit;font-size:16px;border:none;border-radius:999px;padding:9px 16px;background:#7cc46a;color:#fff;box-shadow:0 3px 0 #5a9e4a;cursor:pointer}
+#tdash .sbtn.red{background:#ef8a6f;box-shadow:0 3px 0 #c9654b}
+#tdash .sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#tdash .chipS{background:#fffbea;border-radius:18px;padding:10px 16px;box-shadow:0 3px 0 #e2d3ad;font-size:17px;display:flex;align-items:center;gap:8px}
+#tdash .chipS b{font-weight:normal;font-size:26px}
+#tdash .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#tdash .sc{background:#fffbea;border-radius:24px;padding:14px 16px;box-shadow:0 4px 0 #e2d3ad;position:relative}
+#tdash .sc.off{opacity:.55}
+#tdash .sc .nm{font-size:23px;display:flex;align-items:center;gap:8px}
+#tdash .sc .st{font-size:15px;color:#fff;border-radius:999px;padding:3px 11px;display:inline-block;margin:6px 0 4px}
+#tdash .sc .dt{font-size:16px;color:#7a6446;min-height:44px;line-height:1.4;word-break:keep-all}
+#tdash .sc .pb{height:10px;background:#efe3c4;border-radius:999px;overflow:hidden;margin:8px 0}
+#tdash .sc .pb i{display:block;height:100%;background:#7cc46a}
+#tdash .sc .ft{display:flex;gap:10px;font-size:15px;color:#8a7350;flex-wrap:wrap}
+#tdash .sc .dots{display:flex;gap:3px;margin-top:6px}
+#tdash .sc .dots span{width:16px;height:16px;border-radius:5px;background:#e6dcc3;font-size:10px;color:#fff;display:flex;align-items:center;justify-content:center}
+#tdash .sc .dots span.qo{background:#7cc46a}#tdash .sc .dots span.qx{background:#ef8a6f}
+#tdash h2{font-weight:normal;font-size:22px;margin:22px 0 10px}
+#tdash .qr{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+#tdash .qi{background:#fffbea;border-radius:16px;padding:8px 12px;font-size:15px;box-shadow:0 2px 0 #e2d3ad}
+#tdash .qi .b{height:10px;border-radius:999px;background:#efe3c4;overflow:hidden;margin-top:5px}
+#tdash .qi .b i{display:block;height:100%;background:#5c9bd5}
+#tdash .empty{font-size:19px;color:#a08a60;background:#fffbea;border-radius:20px;padding:24px;text-align:center}
+#tdash .setb{background:#fffbea;border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 #e2d3ad;font-size:17px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tdash .setb input,#tdash .setb select{font-family:inherit;font-size:17px;border:3px solid #e6d6a8;border-radius:12px;padding:4px 8px;color:#6b5434;background:#fff}
+#tdash .setb .hint{font-size:14px;color:#a08a60}
+#tdash h2 small{font-size:15px;color:#a08a60}
+#tdash table.rk{width:100%;border-collapse:collapse;background:#fffbea;border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #e2d3ad;font-size:16px}#tdash .rk th{background:#f3e6c4;font-weight:normal;padding:8px;text-align:left}#tdash .rk td{padding:8px;border-top:2px dashed #efe3c4;vertical-align:top}#tdash .rk td.cb{font-size:14px;line-height:1.5}#tdash .rk b{font-weight:normal;font-size:20px;color:#3f9e46}
+
+#tdash{position:static;min-height:100vh}
+#tdash .hint0{font-size:15px;color:#8a7350;background:#fffbea;border-radius:16px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 0 #e2d3ad;line-height:1.6;word-break:keep-all}
+#tdash .hint0 code{font-family:inherit;background:#f3e6c4;border-radius:8px;padding:1px 8px;user-select:all;word-break:break-all}
+#tdash .sc .old{font-size:13px;background:#cbbd98;color:#fff;border-radius:8px;padding:0 6px}
+.rkwrap{overflow-x:auto}
+.modal{position:fixed;inset:0;background:rgba(60,45,25,.38);z-index:99;display:flex;align-items:center;justify-content:center}
+.card{background:#fffbea;border-radius:30px;padding:24px 26px;box-shadow:0 8px 0 #eadcb4,0 16px 40px rgba(60,40,10,.3);width:min(420px,92vw);text-align:center}
+.card h3{font-weight:normal;font-size:22px;margin:6px 0 16px;word-break:keep-all;line-height:1.5}
+.card .row{display:flex;gap:10px;justify-content:center}
+</style>
+</head>
+<body>
+<div id="tdash">
+  <div class="hd"><h1>🌞 도토리 마을 이야기 2 · 교사 현황판</h1><span class="conn" id="tdConn" style="background:#b6a37d">연결 중…</span>
+    <div class="ctl">🏫 <input id="tdSch" placeholder="학교 이름" style="width:150px" autocomplete="off"> <input id="tdCls" placeholder="반" style="width:90px" autocomplete="off"><button class="sbtn" id="tdGo">보기</button><button class="sbtn red" id="tdClr">현황 초기화</button></div></div>
+  <div class="hint0">👧 학생용 게임 주소: <code id="gameUrl"></code><br>학생들이 게임 시작 화면에 입력한 <b>학교 이름</b>과 <b>반</b>을 똑같이 입력하고 [보기]를 누르면, 학생들의 진행 상황이 실시간으로 나타나요. (띄어쓰기는 상관없어요)</div>
+  <div class="setb" id="tdSet"></div><div class="sum" id="tdSum"></div><div class="grid" id="tdGrid"></div>
+  <h2>🏆 발전기 조합 비교 <small>(가장 좋았던 도전 기준 · 발표·토의용)</small></h2><div id="tdRank" class="rkwrap"></div>
+  <h2>🧠 퀴즈 문항별 정답률</h2><div class="qr" id="tdQ"></div>
+</div>
+<div id="cfm" class="modal hidden"><div class="card"><div style="font-size:40px">🧹</div><h3 id="cfT"></h3><div class="row"><button class="sbtn red" id="cfOk">지우기</button><button class="sbtn" id="cfNo" style="background:#cbbd98;box-shadow:0 3px 0 #a99a74">취소</button></div></div></div>
+<script>
+'use strict';
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>Math.round(+n||0).toLocaleString('ko-KR');
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBQW1yD8M1b3R8ar10Xt0aYaUy7gZSDlDM",
+  authDomain:"resource-village.firebaseapp.com",
+  projectId:"resource-village",
+  storageBucket:"resource-village.firebasestorage.app",
+  messagingSenderId:"378935144904",
+  appId:"1:378935144904:web:1a414b7da82888d7b1d0fd"
+};
+const BUDGET_DEFAULT=3000;
+const QUIZQ=["O X 퀴즈 · 재생에너지는 태양 에너지와 같이 자연에서 지속적으로 얻을 수 있는 에너지예요.","O X 퀴즈 · 바이오 에너지는 식물, 가축의 분뇨, 음식물 쓰레기를 이용해요.","O X 퀴즈 · 해양 에너지는 땅속의 열을 이용해요.","풍력 발전기를 세우기에 가장 알맞은 곳은 어디일까요?","높은 곳에서 낮은 곳으로 떨어지는 물의 힘을 이용하는 재생에너지는 무엇일까요?","흐린 날과 맑은 날 중, 태양 에너지를 더 많이 이용할 수 있는 날과 그 까닭으로 알맞은 것은 무엇일까요?","날씨나 시간과 상관없이 거의 일정한 양을 얻을 수 있는 에너지는 무엇일까요?","여러 가지 재생에너지의 같은 점이 아닌 것은 무엇일까요?","재생에너지의 한계(어려운 점)로 알맞은 것은 무엇일까요?","석탄, 석유, 천연가스 대신 재생에너지를 이용해야 하는 까닭으로 알맞은 것은 무엇일까요?"];
+const NCARD=8;
+const COLL='resourceVillage',PREFIX='RE2__';
+const STAGE={prologue:['📜 이야기 시작','#a77b54'],tour:['🧭 탐방 중','#7cc46a'],install:['🔧 발전기 설치 중','#f2a046'],week:['📅 일주일 운영 중','#5c9bd5'],result:['📊 결과 보는 중','#7e6bc4'],review:['⚡ 카드 복습 중','#e0a020'],quiz:['🧠 퀴즈 푸는 중','#3d8fd6'],done:['✅ 완료','#3f9e46']};
+const SYNC={mode:'local',db:null};
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
+function classKey(sch,cl){return PREFIX+(sch.replace(/\s+/g,'')+'__'+cl.replace(/\s+/g,'')).replace(/[\/.#$\[\]]/g,'-');}
+async function initSync(){try{const v='10.12.2';await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`);
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);SYNC.db=firebase.firestore();SYNC.mode='firebase';}catch(e){console.warn('Firebase 연결 실패',e);}}
+const stu=cls=>SYNC.db.collection(COLL).doc(cls).collection('students');
+function lsGet(cls){try{return JSON.parse(localStorage.getItem('re2_class_'+cls)||'{}');}catch(e){return{};}}
+function lsSet(cls,o){try{localStorage.setItem('re2_class_'+cls,JSON.stringify(o));}catch(e){}}
+async function writeDoc(cls,id,data){if(SYNC.mode==='firebase'){await stu(cls).doc(id).set(data,{merge:true});}else{const o=lsGet(cls);o[id]=Object.assign(o[id]||{},data);lsSet(cls,o);}}
+function listen(cls,cb){
+  if(SYNC.mode==='firebase')return stu(cls).onSnapshot(sn=>{const a=[];sn.forEach(d=>a.push(Object.assign({id:d.id},d.data())));cb(a);},e=>{console.warn(e);setConn(false,'⚠️ 읽기 권한 오류');});
+  const f=()=>{const o=lsGet(cls);cb(Object.keys(o).map(k=>Object.assign({id:k},o[k])));};f();const iv=setInterval(f,1500);return()=>clearInterval(iv);}
+async function clearAll(cls){
+  if(SYNC.mode==='firebase'){const sn=await stu(cls).get();const b=SYNC.db.batch();sn.forEach(d=>{if(d.id!=='_settings')b.delete(d.ref);});await b.commit();}
+  else{const o=lsGet(cls);const k=o._settings;lsSet(cls,k?{_settings:k}:{});}}
+function setConn(ok,t){$('tdConn').textContent=t||(ok?'🟢 실시간 연결':'🟠 이 기기에서만 보기');$('tdConn').style.background=ok?'#3f9e46':'#e0832b';}
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?`${s}초 전`:s<3600?`${Math.floor(s/60)}분 전`:s<86400?`${Math.floor(s/3600)}시간 전`:`${Math.floor(s/86400)}일 전`;};
+let sch='',cl='',cls='',unsub=null,DATA=[],SET=null;
+function drawSet(){const st=SET||{};
+  $('tdSet').style.display=sch&&cl?'':'none';
+  $('tdSet').innerHTML=sch&&cl?`⚙️ 이 반 설정 · 마을 예산 <input id="tsB" type="number" min="500" step="100" value="${esc(st.budget||BUDGET_DEFAULT)}" style="width:100px">도토리 · 기본 날씨 <select id="tsW"><option value="fixed" ${st.weather!=='random'?'selected':''}>📅 고정 (모두 같은 날씨)</option><option value="random" ${st.weather==='random'?'selected':''}>🎲 랜덤</option></select><button class="sbtn" id="tsSave">설정 저장</button><span class="hint">학생이 시작할 때 적용돼요. (기본: ${fmtN(BUDGET_DEFAULT)}도토리 · 고정)</span>`:'';
+  const b=$('tsSave');if(b)b.onclick=async()=>{const v=Math.max(500,Math.round(+$('tsB').value||BUDGET_DEFAULT));SET={isSettings:true,budget:v,weather:$('tsW').value,updated:Date.now()};try{await writeDoc(cls,'_settings',SET);b.textContent='✔ 저장했어요';}catch(e){console.warn(e);b.textContent='⚠️ 저장 실패';}setTimeout(()=>b.textContent='설정 저장',1600);};}
+function draw(){
+  const L=DATA.filter(d=>d.id!=='_settings').sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
+  const cnt={};L.forEach(d=>cnt[d.stage]=(cnt[d.stage]||0)+1);
+  const wb=L.filter(d=>d.best);const avgR=wb.length?Math.round(wb.reduce((s,d)=>s+(+d.best.avg||0),0)/wb.length):'-';
+  const qd=L.filter(d=>d.stage==='done'&&d.v===2);const avgQ=qd.length?(qd.reduce((s,d)=>s+(d.quizLast||0),0)/qd.length).toFixed(1):'-';
+  $('tdSum').innerHTML=`<div class="chipS">👧 전체 <b>${L.length}</b></div>`+Object.keys(STAGE).filter(k=>cnt[k]).map(k=>`<div class="chipS" style="color:${STAGE[k][1]}">${STAGE[k][0]} <b>${cnt[k]}</b></div>`).join('')+`<div class="chipS">🌱 평균 비율 <b>${avgR}${avgR==='-'?'':'%'}</b></div><div class="chipS">🧠 퀴즈 평균 <b>${avgQ}</b> / ${QUIZQ.length}</div>`;
+  $('tdGrid').innerHTML=L.length?L.map(d=>{const st=STAGE[d.stage]||STAGE.prologue,off=Date.now()-(d.updated||0)>150000&&d.stage!=='done',ans=Array.isArray(d.quizAns)?d.quizAns:[],inst=Array.isArray(d.inst)?d.inst:[];
+    let dt='';if(d.stage==='prologue')dt='도토리 마을 이야기를 듣는 중';else if(d.stage==='tour')dt=`에너지 카드 ${esc(d.visited||0)}/6 모음`;else if(d.stage==='install')dt=`남은 예산 ${fmtN(d.budget)}도토리 · 지금 비율 ${esc(d.ratioNow)}%<br>${inst.map(esc).join(', ')||'아직 설치 안 함'}`;
+    else if(d.stage==='week')dt=`${esc(d.weekDay)}일째 운영 중 · ${inst.map(esc).join(', ')}`;else if(d.stage==='result')dt=d.last?`평균 ${esc(d.last.avg)}% · 가장 낮은 날 ${esc(d.last.min)}%`:'';else if(d.stage==='review')dt=`카드 ${esc(d.read)}/${NCARD}장 읽음`;else if(d.stage==='quiz')dt=`${ans.length}/${QUIZQ.length}문제 풂 · ${esc(d.quizRight)}개 맞힘`;else if(d.stage==='done')dt=`퀴즈 ${esc(d.quizLast)}/${QUIZQ.length}점 (최고 ${esc(d.quizBest)}점)`;
+    const prog={prologue:.05,tour:.1+(+d.visited||0)/6*.3,install:.5,week:.6,result:.7,review:.8,quiz:.9,done:1}[d.stage]||0;
+    const dots=ans.length?`<div class="dots">${QUIZQ.map((_,i)=>`<span class="${ans[i]===true?'qo':ans[i]===false?'qx':''}">${i+1}</span>`).join('')}</div>`:'';
+    return `<div class="sc ${off?'off':''}"><div class="nm">${d.map==='isle'?'🌞':'🏡'} ${esc(d.name)} ${d.v===2?'':'<span class="old">이전 버전</span>'}</div><span class="st" style="background:${st[1]}">${st[0]}</span><div class="dt">${dt}</div>
+      <div class="pb"><i style="width:${prog*100}%"></i></div><div class="ft"><span>⚡ 카드 ${esc(d.cards||0)}/${NCARD}</span><span>🌱 최고 ${d.best?esc(d.best.avg)+'%':'-'}</span><span>🔄 ${esc(d.tries||0)}번</span><span>⏱ ${off?'연결 끊김? ':''}${ago(d.updated||0)}</span></div>${dots}</div>`;}).join('')
+    :`<div class="empty">아직 들어온 학생이 없어요.<br>학생들이 시작 화면에서 <b>${esc(sch)}</b> / <b>${esc(cl)}</b>을(를) 똑같이 입력하면 여기에 나타나요.</div>`;
+  const R=wb.slice().sort((a,b)=>(+b.best.avg||0)-(+a.best.avg||0));
+  $('tdRank').innerHTML=R.length?`<table class="rk"><tr><th>순위</th><th>이름</th><th>발전기 조합 (자리)</th><th>쓴 예산</th><th>평균 비율</th><th>가장 낮은 날</th><th>날씨</th></tr>${R.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.name)}</td><td class="cb">${(Array.isArray(d.best.inst)?d.best.inst:[]).map(esc).join('<br>')}</td><td>${fmtN(d.best.cost)}</td><td><b>${esc(d.best.avg)}%</b></td><td>${esc(d.best.min)}%</td><td>${d.best.mode==='random'?'🎲':'📅'}</td></tr>`).join('')}</table>`:'<div class="empty">일주일 운영을 마친 학생이 아직 없어요.</div>';
+  const withAns=L.filter(d=>d.v===2&&Array.isArray(d.quizAns)&&d.quizAns.length);
+  $('tdQ').innerHTML=QUIZQ.map((q,i)=>{const a=withAns.filter(d=>d.quizAns[i]===true||d.quizAns[i]===false),r=a.filter(d=>d.quizAns[i]===true).length,pc=a.length?Math.round(r/a.length*100):0;
+    return `<div class="qi" title="${esc(q)}">${i+1}. ${esc(q.length>40?q.slice(0,40)+'…':q)}<div class="b"><i style="width:${pc}%"></i></div>${a.length?`정답률 ${pc}% (${r}/${a.length}명)`:'아직 푼 학생 없음'}</div>`;}).join('');
+}
+function go(){
+  sch=$('tdSch').value.trim();cl=$('tdCls').value.trim();if(unsub){unsub();unsub=null;}DATA=[];SET=null;
+  if(!sch||!cl){$('tdGrid').innerHTML='<div class="empty">🏫 학교 이름과 반을 입력하고 [보기]를 눌러 주세요.<br><small>학생들이 게임 시작 화면에 입력한 것과 똑같이 입력해야 해요. (띄어쓰기는 상관없어요)</small></div>';$('tdSum').innerHTML='';$('tdRank').innerHTML='';$('tdQ').innerHTML='';drawSet();return;}
+  cls=classKey(sch,cl);try{localStorage.setItem('re2_t_sch',sch);localStorage.setItem('re2_t_cls',cl);}catch(e){}drawSet();
+  unsub=listen(cls,a=>{DATA=a;const s=a.find(d=>d.id==='_settings');if(s&&JSON.stringify(s)!==JSON.stringify(SET)&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#tdSet'))){SET=s;drawSet();}draw();});
+}
+function ask(t){return new Promise(res=>{$('cfT').textContent=t;$('cfm').classList.remove('hidden');const done=v=>{$('cfm').classList.add('hidden');res(v);};$('cfOk').onclick=()=>done(true);$('cfNo').onclick=()=>done(false);});}
+$('tdGo').onclick=go;
+[$('tdSch'),$('tdCls')].forEach(e=>e.addEventListener('keydown',ev=>{if(ev.key==='Enter')go();}));
+$('tdClr').onclick=async()=>{if(!sch||!cl)return;if(!await ask(`${sch} ${cl} 반 학생들의 현황을 모두 지울까요? (반 설정은 남아요) 지우면 되돌릴 수 없어요.`))return;try{await clearAll(cls);}catch(e){console.warn(e);}DATA=DATA.filter(d=>d.id==='_settings');draw();};
+try{$('gameUrl').textContent=new URL('./',location.href).href;}catch(e){}
+try{$('tdSch').value=localStorage.getItem('re2_t_sch')||localStorage.getItem('re2_sch')||'';$('tdCls').value=localStorage.getItem('re2_t_cls')||localStorage.getItem('re2_cls')||'';}catch(e){}
+setInterval(()=>{if(sch&&cl)draw();},5000);
+initSync().then(()=>{setConn(SYNC.mode==='firebase');go();});
+}
+</script>
+</body>
+</html>
